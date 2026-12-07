@@ -57,7 +57,12 @@ Smaran is signed by its publisher, **Chakhdi**, with a self-made certificate, no
 - Normal reminders hide themselves. Important ones stay until you act and come through quiet hours and full-screen apps.
 - Quiet hours, and holding of normal reminders while a game, video or presentation is full screen.
 - Rotating lines (tips, stretches, affirmations), snooze, follow-up reminders, and bold, italic or underlined text.
+- Permanent reminders that stay until you press Done or Snooze, and an optional border light for Windows notifications.
 - History of what was done, snoozed, missed or skipped, plus rolling backups you can restore.
+
+### Always On Top
+
+Press **Ctrl+Alt+T** in any window to keep it above the others, and again to unpin it. Pin several at once, make them see-through or click-through, auto-pin chosen programs, and see every pin in History. The coloured border needs Windows 11.
 
 ### Automations
 
