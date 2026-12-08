@@ -11,7 +11,7 @@ import {
 } from './license-core.js';
 
 /** The public key bundled in the app (src/shared/license/publicKey.ts). */
-const APP_PUBLIC_KEY = 'ETy6dgHw3Qhi1XK2ihXl6buklNrdfnzWLbjtjzyrNjg';
+const APP_PUBLIC_KEY = 'p7uON3Mmf1r5G6PxXHGvWDpOu44uFq6WiTMolItxcic';
 
 const $ = (id) => document.getElementById(id);
 const form = $('form');
