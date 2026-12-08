@@ -64,6 +64,10 @@ Smaran is signed by its publisher, **Chakhdi**, with a self-made certificate, no
 
 Press **Ctrl+Alt+T** in any window to keep it above the others, and again to unpin it. Pin several at once, make them see-through or click-through, auto-pin chosen programs, and see every pin in History. The coloured border needs Windows 11.
 
+### Virtual Display
+
+A **Smaran Camera** you can choose in meeting apps and browsers. It shows a whole screen, one window, a photo, a video or moving dots, or the Smaran symbol while off. **Ctrl+Alt+B** hides it at once. Sending sound with it needs a virtual audio cable such as [VB-CABLE](https://vb-audio.com/Cable/), which is not included.
+
 ### Automations
 
 Like a friendly Task Scheduler. Pick **when**, pick **what**, and chain up to 20 steps.
@@ -100,7 +104,7 @@ Smaran keeps your reminders and settings on your own PC, in `%APPDATA%\Smaran St
 
 ## Third-party software
 
-Smaran Studio bundles open-source components, including the HFS file server engine, MediaMTX and FFmpeg. They remain under their own licenses.
+Smaran Studio bundles open-source components, including the HFS file server engine, MediaMTX, FFmpeg and the softcam virtual camera. They remain under their own licenses.
 
 ## Contact
 
