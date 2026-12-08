@@ -270,7 +270,9 @@ export function drawCard(ctx, p, isVerified = false) {
 
   const selectedSet = new Set(p.services || []);
   let curX = 96;
-  ALL_SERVICES.forEach((svcId) => {
+  ALL_SERVICES.forEach((svcId, index) => {
+    if (index === 3) curX = 96;
+    const badgeY = index < 3 ? 600 : 632;
     const isIncluded = selectedSet.has(svcId);
     const name = SERVICE_NAMES[svcId] || svcId;
     const txt = isIncluded ? `✓ ${name}` : `✕ ${name} (Locked)`;
@@ -282,31 +284,31 @@ export function drawCard(ctx, p, isVerified = false) {
       ctx.fillStyle = 'rgba(74, 222, 128, 0.14)';
       ctx.strokeStyle = 'rgba(74, 222, 128, 0.45)';
       ctx.beginPath();
-      ctx.roundRect(curX, 602, badgeW, 26, 6);
+      ctx.roundRect(curX, badgeY, badgeW, 26, 6);
       ctx.fill();
       ctx.lineWidth = 1;
       ctx.stroke();
       ctx.fillStyle = '#4ade80';
-      ctx.fillText(txt, curX + 10, 619);
+      ctx.fillText(txt, curX + 10, badgeY + 17);
     } else {
       ctx.fillStyle = 'rgba(239, 68, 68, 0.10)';
       ctx.strokeStyle = 'rgba(239, 68, 68, 0.35)';
       ctx.beginPath();
-      ctx.roundRect(curX, 602, badgeW, 26, 6);
+      ctx.roundRect(curX, badgeY, badgeW, 26, 6);
       ctx.fill();
       ctx.lineWidth = 1;
       ctx.stroke();
       ctx.fillStyle = 'rgba(248, 113, 113, 0.75)';
-      ctx.fillText(txt, curX + 10, 619);
+      ctx.fillText(txt, curX + 10, badgeY + 17);
     }
     curX += badgeW + 10;
   });
 
   ctx.fillStyle = '#75736c';
   ctx.font = `15px ${mono}`;
-  ctx.fillText(`ID ${p.id}`, 96, 665);
+  ctx.fillText(`ID ${p.id}`, 96, 684);
   ctx.font = `italic 17px ${serif}`;
-  ctx.fillText('Gentle reminders, on your schedule.', 96, 695);
+  ctx.fillText('Gentle reminders, on your schedule.', 96, 706);
 }
 
 const blobOf = (canvas, type, quality) =>
@@ -323,12 +325,7 @@ let activeLicenseId = '';
 let isVerifiedSigned = false;
 
 function getSelectedServices() {
-  const services = [];
-  if ($('svc-reminder')?.checked) services.push('reminder');
-  if ($('svc-automation')?.checked) services.push('automation');
-  if ($('svc-fileserver')?.checked) services.push('fileserver');
-  if ($('svc-remotehub')?.checked) services.push('remotehub');
-  return services;
+  return ALL_SERVICES.filter((s) => $(`svc-${s}`)?.checked);
 }
 
 /** "2 years" or, for a trial, "Trial · 14 days". */
@@ -356,7 +353,7 @@ function updateLivePreview() {
     countTag.textContent =
       services.length > 0
         ? `${services.length} / ${ALL_SERVICES.length} Services Active`
-        : '0 / 4 Services Active (Select services below)';
+        : `0 / ${ALL_SERVICES.length} Services Active (Select services below)`;
   }
 
   const now = new Date();
@@ -440,29 +437,17 @@ if (yearsInput) {
 }
 
 // Service Presets links
+const PRESETS = {
+  all: ALL_SERVICES,
+  remote: ['fileserver', 'remotehub', 'vdisplay'],
+  productivity: ['reminder', 'automation', 'ontop'],
+};
 document.querySelectorAll('[data-preset]').forEach((btn) => {
   btn.addEventListener('click', () => {
-    const preset = btn.dataset.preset;
-    const r = $('svc-reminder');
-    const a = $('svc-automation');
-    const f = $('svc-fileserver');
-    const h = $('svc-remotehub');
-
-    if (preset === 'all') {
-      if (r) r.checked = true;
-      if (a) a.checked = true;
-      if (f) f.checked = true;
-      if (h) h.checked = true;
-    } else if (preset === 'remote') {
-      if (r) r.checked = false;
-      if (a) a.checked = false;
-      if (f) f.checked = true;
-      if (h) h.checked = true;
-    } else if (preset === 'productivity') {
-      if (r) r.checked = true;
-      if (a) r.checked = true;
-      if (f) f.checked = false;
-      if (h) h.checked = false;
+    const wanted = PRESETS[btn.dataset.preset] || [];
+    for (const s of ALL_SERVICES) {
+      const box = $(`svc-${s}`);
+      if (box) box.checked = wanted.includes(s);
     }
     isVerifiedSigned = false;
     resetVerifiedUI();

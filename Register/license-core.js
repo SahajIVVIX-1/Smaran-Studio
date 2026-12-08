@@ -17,13 +17,17 @@ var ALL_SERVICES = [
   "reminder",
   "automation",
   "fileserver",
-  "remotehub"
+  "remotehub",
+  "vdisplay",
+  "ontop"
 ];
 var SERVICE_NAMES = {
   reminder: "Reminders",
   automation: "Automations",
   fileserver: "File Server",
-  remotehub: "Remote Hub"
+  remotehub: "Remote Hub",
+  vdisplay: "Virtual Display",
+  ontop: "Always On Top"
 };
 function isIp(value) {
   if (typeof value !== "string" || value.length > 45) return false;
@@ -77,6 +81,7 @@ function buildPayload(input) {
     years: trial !== void 0 ? 1 : input.years,
     ...trial !== void 0 ? { trialDays: trial } : {},
     services,
+    catalog: ALL_SERVICES.length,
     issued: input.now.toISOString(),
     expires: trial !== void 0 ? new Date(input.now.getTime() + trial * DAY_MS).toISOString() : addYears(input.now, input.years).toISOString(),
     issuer: input.issuer,
@@ -100,6 +105,16 @@ function parsePayload(value) {
   if (!isIp(p.ip))
     throw new LicenseError("damaged", "This license isn\u2019t valid any more. Ask for a new license.");
   return p;
+}
+var FIRST_SUITE = [
+  "reminder",
+  "automation",
+  "fileserver",
+  "remotehub"
+];
+function grantedServices(payload) {
+  const oldFullSuite = payload.catalog === void 0 && FIRST_SUITE.every((s) => payload.services.includes(s));
+  return oldFullSuite ? [...ALL_SERVICES] : payload.services;
 }
 function checkPayload(payload, now) {
   if (payload.product !== PRODUCT_ID && !EARLIER_PRODUCT_IDS.includes(payload.product))
@@ -431,6 +446,7 @@ export {
   encodePng,
   extractBits,
   fromBase64,
+  grantedServices,
   isIp,
   isJpeg,
   isPng,
